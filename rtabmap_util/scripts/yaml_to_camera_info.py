@@ -11,7 +11,7 @@ def yaml_to_CameraInfo(yaml_fname):
         first_line = file_handle.readline()
         if "%YAML:" not in first_line:
             file_handle.seek(0)
-        calib_data = yaml.load(file_handle, Loader=yaml.FullLoader)
+        calib_data = yaml.safe_load(file_handle)
  
     msg = CameraInfo()
     msg.width = calib_data["image_width"]
